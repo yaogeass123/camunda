@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_194yf02" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.31.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.22.0">
+  <bpmn:process id="material_store_process" name="原材料采购入库流程" isExecutable="true" camunda:historyTimeToLive="P180D">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:extensionElements>
+        <camunda:executionListener class="com.example.workflow.listener.MaterialStoreStartListener" event="start" />
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_0uq42hm</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Gateway_0ve4kzb" name="需要质检">
+      <bpmn:incoming>Flow_0uq42hm</bpmn:incoming>
+      <bpmn:outgoing>Flow_1xk64xx</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0k2q6h0</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_1am0q02" name="入库成功">
+      <bpmn:incoming>Flow_0g0cyfy</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_0eui6jx" name="入库" camunda:class="com.example.workflow.service.MaterialStoreService">
+      <bpmn:incoming>Flow_1xk64xx</bpmn:incoming>
+      <bpmn:incoming>Flow_10mo39h</bpmn:incoming>
+      <bpmn:outgoing>Flow_1dxhyiy</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_0gir8cy" name="质检" camunda:class="com.example.workflow.service.MaterialCheckService">
+      <bpmn:incoming>Flow_0k2q6h0</bpmn:incoming>
+      <bpmn:outgoing>Flow_1x6925y</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_15p3uc8">
+      <bpmn:incoming>Flow_1x6925y</bpmn:incoming>
+      <bpmn:outgoing>Flow_10mo39h</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1h52ak1</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_09yytv1" name="退货">
+      <bpmn:incoming>Flow_11mc03z</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1xk64xx" name="不需要" sourceRef="Gateway_0ve4kzb" targetRef="Activity_0eui6jx">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${need_check==0}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0k2q6h0" name="需要" sourceRef="Gateway_0ve4kzb" targetRef="Activity_0gir8cy">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${need_check==1}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0g0cyfy" sourceRef="Activity_1kai41z" targetRef="Event_1am0q02">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="groovy">execution.setVariable("result", 1);</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_10mo39h" sourceRef="Gateway_15p3uc8" targetRef="Activity_0eui6jx">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${check_result==1}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1dxhyiy" sourceRef="Activity_0eui6jx" targetRef="Activity_1kai41z" />
+    <bpmn:sequenceFlow id="Flow_1x6925y" sourceRef="Activity_0gir8cy" targetRef="Gateway_15p3uc8" />
+    <bpmn:sequenceFlow id="Flow_1h52ak1" sourceRef="Gateway_15p3uc8" targetRef="Activity_0uwu4u3">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${check_result==0}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11mc03z" sourceRef="Activity_0uwu4u3" targetRef="Event_09yytv1">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="groovy">execution.setVariable("result", 1);</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0uq42hm" sourceRef="StartEvent_1" targetRef="Gateway_0ve4kzb" />
+    <bpmn:serviceTask id="Activity_0uwu4u3" name="退货" camunda:class="com.example.workflow.service.MaterialReturnService">
+      <bpmn:incoming>Flow_1h52ak1</bpmn:incoming>
+      <bpmn:outgoing>Flow_11mc03z</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Activity_1kai41z" name="签收" camunda:assignee="${confirm_user}">
+      <bpmn:incoming>Flow_1dxhyiy</bpmn:incoming>
+      <bpmn:outgoing>Flow_0g0cyfy</bpmn:outgoing>
+    </bpmn:userTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="material_store_process">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0ve4kzb_di" bpmnElement="Gateway_0ve4kzb" isMarkerVisible="true">
+        <dc:Bounds x="295" y="115" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="300" y="85" width="45" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1am0q02_di" bpmnElement="Event_1am0q02">
+        <dc:Bounds x="752" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="748" y="165" width="44" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_095iiz1_di" bpmnElement="Activity_0eui6jx">
+        <dc:Bounds x="410" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_036a927_di" bpmnElement="Activity_0gir8cy">
+        <dc:Bounds x="270" y="310" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_15p3uc8_di" bpmnElement="Gateway_15p3uc8" isMarkerVisible="true">
+        <dc:Bounds x="435" y="215" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_09yytv1_di" bpmnElement="Event_09yytv1">
+        <dc:Bounds x="752" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="759" y="265" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0woyekl_di" bpmnElement="Activity_0uwu4u3">
+        <dc:Bounds x="540" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0pxd9kn_di" bpmnElement="Activity_1kai41z">
+        <dc:Bounds x="600" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1xk64xx_di" bpmnElement="Flow_1xk64xx">
+        <di:waypoint x="345" y="140" />
+        <di:waypoint x="410" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="362" y="122" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0k2q6h0_di" bpmnElement="Flow_0k2q6h0">
+        <di:waypoint x="320" y="165" />
+        <di:waypoint x="320" y="310" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="324" y="235" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0g0cyfy_di" bpmnElement="Flow_0g0cyfy">
+        <di:waypoint x="700" y="140" />
+        <di:waypoint x="752" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10mo39h_di" bpmnElement="Flow_10mo39h">
+        <di:waypoint x="460" y="215" />
+        <di:waypoint x="460" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1dxhyiy_di" bpmnElement="Flow_1dxhyiy">
+        <di:waypoint x="510" y="140" />
+        <di:waypoint x="600" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1x6925y_di" bpmnElement="Flow_1x6925y">
+        <di:waypoint x="370" y="350" />
+        <di:waypoint x="403" y="350" />
+        <di:waypoint x="403" y="240" />
+        <di:waypoint x="435" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1h52ak1_di" bpmnElement="Flow_1h52ak1">
+        <di:waypoint x="485" y="240" />
+        <di:waypoint x="540" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11mc03z_di" bpmnElement="Flow_11mc03z">
+        <di:waypoint x="640" y="240" />
+        <di:waypoint x="752" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uq42hm_di" bpmnElement="Flow_0uq42hm">
+        <di:waypoint x="218" y="140" />
+        <di:waypoint x="295" y="140" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

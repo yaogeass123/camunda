@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_03cpep8" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.31.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.22.0">
+  <bpmn:process id="Process_02ll7f7" isExecutable="true" camunda:historyTimeToLive="P180D">
+    <bpmn:userTask id="Activity_0h8geuz" name="评估与评审" camunda:assignee="${check_user}">
+      <bpmn:extensionElements>
+        <camunda:taskListener class="com.example.workflow.listener.DefectiveProductJudgeEndListener" event="complete" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0vohqfp</bpmn:incoming>
+      <bpmn:outgoing>Flow_0hf0x1n</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0vohqfp" sourceRef="StartEvent_1" targetRef="Activity_0h8geuz" />
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:extensionElements>
+        <camunda:executionListener class="com.example.workflow.listener.DefectiveProductProcessStartListener" event="start" />
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_0vohqfp</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="Event_0tavr30">
+      <bpmn:incoming>Flow_0hf0x1n</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0hf0x1n" sourceRef="Activity_0h8geuz" targetRef="Event_0tavr30" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_02ll7f7">
+      <bpmndi:BPMNShape id="BPMNShape_12fljum" bpmnElement="Activity_0h8geuz">
+        <dc:Bounds x="270" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ivtvfk_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0tavr30_di" bpmnElement="Event_0tavr30">
+        <dc:Bounds x="462" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_00335u0" bpmnElement="Flow_0vohqfp">
+        <di:waypoint x="188" y="120" />
+        <di:waypoint x="270" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0hf0x1n_di" bpmnElement="Flow_0hf0x1n">
+        <di:waypoint x="370" y="120" />
+        <di:waypoint x="462" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

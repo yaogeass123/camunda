@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_14ip75h" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.31.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.22.0">
+  <bpmn:process id="upload_technial_aggrement_process" name="技术协议设计" isExecutable="true" camunda:historyTimeToLive="P180D">
+    <bpmn:extensionElements />
+    <bpmn:userTask id="Activity_0a6bnt2" name="任务分派" camunda:assignee="${delegate_user}">
+      <bpmn:extensionElements>
+        <camunda:taskListener class="com.example.workflow.listener.TechnicalAgreementAssignEndListener" event="complete" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_037p1tv</bpmn:incoming>
+      <bpmn:outgoing>Flow_1lkvq6c</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_1rm01cc">
+      <bpmn:incoming>Flow_1lkvq6c</bpmn:incoming>
+      <bpmn:outgoing>Flow_14qocrv</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1uae11j</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Activity_02d9ujp" name="审核发布" camunda:assignee="${delegate_user}">
+      <bpmn:extensionElements>
+        <camunda:taskListener class="com.example.workflow.listener.TechnicalAgreementApprovalListener" event="complete" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_14qocrv</bpmn:incoming>
+      <bpmn:incoming>Flow_0pqsatl</bpmn:incoming>
+      <bpmn:outgoing>Flow_1v0rof4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_0zgynns" name="撰写技术协议" camunda:assignee="${delegate_user}">
+      <bpmn:extensionElements>
+        <camunda:taskListener class="com.example.workflow.listener.UploadTechnicalAgreementListener" event="complete" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1uae11j</bpmn:incoming>
+      <bpmn:incoming>Flow_1strziw</bpmn:incoming>
+      <bpmn:outgoing>Flow_0pqsatl</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_0b4ryzm">
+      <bpmn:incoming>Flow_1v0rof4</bpmn:incoming>
+      <bpmn:outgoing>Flow_1strziw</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0ycuhog</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_1lkvq6c" sourceRef="Activity_0a6bnt2" targetRef="Gateway_1rm01cc" />
+    <bpmn:sequenceFlow id="Flow_14qocrv" name="不需要" sourceRef="Gateway_1rm01cc" targetRef="Activity_02d9ujp">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${need_design==0}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1uae11j" name="需要设计" sourceRef="Gateway_1rm01cc" targetRef="Activity_0zgynns">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${need_design==1}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0pqsatl" sourceRef="Activity_0zgynns" targetRef="Activity_02d9ujp" />
+    <bpmn:sequenceFlow id="Flow_1v0rof4" sourceRef="Activity_02d9ujp" targetRef="Gateway_0b4ryzm" />
+    <bpmn:sequenceFlow id="Flow_1strziw" name="不通过" sourceRef="Gateway_0b4ryzm" targetRef="Activity_0zgynns">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${approval==0}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:startEvent id="Event_1pal9g2">
+      <bpmn:extensionElements />
+      <bpmn:outgoing>Flow_037p1tv</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_037p1tv" sourceRef="Event_1pal9g2" targetRef="Activity_0a6bnt2" />
+    <bpmn:endEvent id="Event_0c4mycg">
+      <bpmn:incoming>Flow_0ycuhog</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0ycuhog" name="通过" sourceRef="Gateway_0b4ryzm" targetRef="Event_0c4mycg">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${approval==1}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="upload_technial_aggrement_process">
+      <bpmndi:BPMNShape id="Activity_0hw8d4b_di" bpmnElement="Activity_0a6bnt2">
+        <dc:Bounds x="270" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1rm01cc_di" bpmnElement="Gateway_1rm01cc" isMarkerVisible="true">
+        <dc:Bounds x="425" y="95" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0mwrux3_di" bpmnElement="Activity_02d9ujp">
+        <dc:Bounds x="550" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_05vxbqk_di" bpmnElement="Activity_0zgynns">
+        <dc:Bounds x="400" y="300" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0b4ryzm_di" bpmnElement="Gateway_0b4ryzm" isMarkerVisible="true">
+        <dc:Bounds x="725" y="95" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1pal9g2_di" bpmnElement="Event_1pal9g2">
+        <dc:Bounds x="152" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0c4mycg_di" bpmnElement="Event_0c4mycg">
+        <dc:Bounds x="832" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1lkvq6c_di" bpmnElement="Flow_1lkvq6c">
+        <di:waypoint x="370" y="120" />
+        <di:waypoint x="425" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14qocrv_di" bpmnElement="Flow_14qocrv">
+        <di:waypoint x="475" y="120" />
+        <di:waypoint x="550" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="496" y="102" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1uae11j_di" bpmnElement="Flow_1uae11j">
+        <di:waypoint x="450" y="145" />
+        <di:waypoint x="450" y="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="448" y="191" width="45" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0pqsatl_di" bpmnElement="Flow_0pqsatl">
+        <di:waypoint x="500" y="320" />
+        <di:waypoint x="600" y="320" />
+        <di:waypoint x="600" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1v0rof4_di" bpmnElement="Flow_1v0rof4">
+        <di:waypoint x="650" y="120" />
+        <di:waypoint x="725" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1strziw_di" bpmnElement="Flow_1strziw">
+        <di:waypoint x="750" y="145" />
+        <di:waypoint x="750" y="340" />
+        <di:waypoint x="500" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="749" y="240" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_037p1tv_di" bpmnElement="Flow_037p1tv">
+        <di:waypoint x="188" y="120" />
+        <di:waypoint x="270" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ycuhog_di" bpmnElement="Flow_0ycuhog">
+        <di:waypoint x="775" y="120" />
+        <di:waypoint x="832" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="792" y="102" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
