@@ -103,7 +103,7 @@ public class FlowController {
     @RequestMapping("/message")
     public void messageCatch(@RequestParam("topic") String topic, @RequestParam("process_id") String processId) {
         runtimeService.createMessageCorrelation(topic)
-//                .processInstanceId(processId)
+                .processInstanceId(processId)
                 .correlate();
         System.out.println("尝试广播");
     }

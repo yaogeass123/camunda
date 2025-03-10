@@ -17,6 +17,7 @@ public class CraftStartListener implements ExecutionListener {
         delegateExecution.setVariable("craft_check_type", 2);
         if (loopNumber == 3) {
             delegateExecution.setVariable("craft_confirm_user", "wangwu");
+            delegateExecution.setVariable("need_work_check", 1);
             delegateExecution.setVariable("last_craft", 1);
             delegateExecution.setVariable("loop_number", loopNumber);
         } else {

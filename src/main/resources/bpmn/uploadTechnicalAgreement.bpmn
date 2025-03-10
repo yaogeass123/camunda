@@ -48,7 +48,9 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${approval==0}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:startEvent id="Event_1pal9g2">
-      <bpmn:extensionElements />
+      <bpmn:extensionElements>
+        <camunda:executionListener class="com.example.workflow.listener.TechnicalAgreementProcessStartListener" event="start" />
+      </bpmn:extensionElements>
       <bpmn:outgoing>Flow_037p1tv</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_037p1tv" sourceRef="Event_1pal9g2" targetRef="Activity_0a6bnt2" />

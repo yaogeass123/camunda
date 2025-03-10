@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1xchkgk" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.32.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.22.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1xchkgk" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.31.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.22.0">
   <bpmn:process id="out_process" isExecutable="true" camunda:historyTimeToLive="P180D">
     <bpmn:exclusiveGateway id="Gateway_0oai77q" name="是否需要上传技术协议">
       <bpmn:incoming>Flow_1r4xc3v</bpmn:incoming>
@@ -29,7 +29,7 @@
       <bpmn:outgoing>Flow_07zy47k</bpmn:outgoing>
     </bpmn:parallelGateway>
     <bpmn:sequenceFlow id="Flow_1ss595d" name="不需要" sourceRef="Gateway_0oai77q" targetRef="Activity_1e8kf3b">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${need_technical_agreement==1}</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${need_technical_agreement==0}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_1nuv97l" sourceRef="Activity_0y9366i" targetRef="Activity_1e8kf3b" />
     <bpmn:sequenceFlow id="Flow_0cqw0np" sourceRef="Activity_1e8kf3b" targetRef="Gateway_1rvn23r" />
@@ -134,14 +134,14 @@
       <bpmndi:BPMNShape id="Activity_1o3iqs0_di" bpmnElement="Activity_12po8z9">
         <dc:Bounds x="1020" y="130" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Association_1o2flsr_di" bpmnElement="Association_1o2flsr">
-        <di:waypoint x="890" y="321" />
-        <di:waypoint x="850" y="314" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Association_1roo9lg_di" bpmnElement="Association_1roo9lg">
-        <di:waypoint x="1108" y="130" />
-        <di:waypoint x="1156" y="80" />
-      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TextAnnotation_0e0zut2_di" bpmnElement="TextAnnotation_0e0zut2">
+        <dc:Bounds x="750" y="290" width="100" height="30" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0pm580a_di" bpmnElement="TextAnnotation_0pm580a">
+        <dc:Bounds x="1120" y="50" width="100" height="30" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1ss595d_di" bpmnElement="Flow_1ss595d">
         <di:waypoint x="295" y="170" />
         <di:waypoint x="350" y="170" />
@@ -211,14 +211,14 @@
         <di:waypoint x="188" y="170" />
         <di:waypoint x="245" y="170" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="TextAnnotation_0e0zut2_di" bpmnElement="TextAnnotation_0e0zut2">
-        <dc:Bounds x="750" y="290" width="100" height="30" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="TextAnnotation_0pm580a_di" bpmnElement="TextAnnotation_0pm580a">
-        <dc:Bounds x="1120" y="50" width="100" height="30" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_1o2flsr_di" bpmnElement="Association_1o2flsr">
+        <di:waypoint x="890" y="321" />
+        <di:waypoint x="850" y="314" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1roo9lg_di" bpmnElement="Association_1roo9lg">
+        <di:waypoint x="1108" y="130" />
+        <di:waypoint x="1156" y="80" />
+      </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

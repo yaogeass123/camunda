@@ -5,9 +5,14 @@
       <bpmn:outgoing>Flow_1yblcs7</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:endEvent id="Event_0fcwbql">
-      <bpmn:incoming>Flow_1yblcs7</bpmn:incoming>
+      <bpmn:incoming>Flow_1uurqu6</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Flow_1yblcs7" sourceRef="StartEvent_1" targetRef="Event_0fcwbql" />
+    <bpmn:sequenceFlow id="Flow_1yblcs7" sourceRef="StartEvent_1" targetRef="Activity_0sqg6ev" />
+    <bpmn:sequenceFlow id="Flow_1uurqu6" sourceRef="Activity_0sqg6ev" targetRef="Event_0fcwbql" />
+    <bpmn:serviceTask id="Activity_0sqg6ev" camunda:class="com.example.workflow.service.CraftWorkService">
+      <bpmn:incoming>Flow_1yblcs7</bpmn:incoming>
+      <bpmn:outgoing>Flow_1uurqu6</bpmn:outgoing>
+    </bpmn:serviceTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="craft_work_process">
@@ -15,11 +20,18 @@
         <dc:Bounds x="182" y="82" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0fcwbql_di" bpmnElement="Event_0fcwbql">
-        <dc:Bounds x="362" y="82" width="36" height="36" />
+        <dc:Bounds x="522" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0mb0i1c_di" bpmnElement="Activity_0sqg6ev">
+        <dc:Bounds x="310" y="60" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1yblcs7_di" bpmnElement="Flow_1yblcs7">
         <di:waypoint x="218" y="100" />
-        <di:waypoint x="362" y="100" />
+        <di:waypoint x="310" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1uurqu6_di" bpmnElement="Flow_1uurqu6">
+        <di:waypoint x="410" y="100" />
+        <di:waypoint x="522" y="100" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

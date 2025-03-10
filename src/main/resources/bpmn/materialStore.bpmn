@@ -39,7 +39,11 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${need_check==1}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0g0cyfy" sourceRef="Activity_1kai41z" targetRef="Event_1am0q02">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="groovy">execution.setVariable("result", 1);</bpmn:conditionExpression>
+      <bpmn:extensionElements>
+        <camunda:executionListener event="take">
+          <camunda:script scriptFormat="groovy">execution.setVariable("result", 1);</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_10mo39h" sourceRef="Gateway_15p3uc8" targetRef="Activity_0eui6jx">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${check_result==1}</bpmn:conditionExpression>
@@ -50,7 +54,11 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${check_result==0}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_11mc03z" sourceRef="Activity_0uwu4u3" targetRef="Event_09yytv1">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" language="groovy">execution.setVariable("result", 1);</bpmn:conditionExpression>
+      <bpmn:extensionElements>
+        <camunda:executionListener event="take">
+          <camunda:script scriptFormat="groovy">execution.setVariable("result", 0);</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0uq42hm" sourceRef="StartEvent_1" targetRef="Gateway_0ve4kzb" />
     <bpmn:serviceTask id="Activity_0uwu4u3" name="退货" camunda:class="com.example.workflow.service.MaterialReturnService">
