@@ -7,9 +7,11 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class EventMessageService implements JavaDelegate {
+
     @Override
     public void execute(DelegateExecution delegateExecution) throws Exception {
         RuntimeService runtimeService = delegateExecution.getProcessEngineServices().getRuntimeService();
         runtimeService.startProcessInstanceByMessage("work_order_outer_accept");
     }
+
 }

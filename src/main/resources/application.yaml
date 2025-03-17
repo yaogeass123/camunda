@@ -1,18 +1,28 @@
 server:
   port: 9999
 
+#spring:
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/lt?nullDatabaseMeansCurrent=true&useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+#    username: root
+#    password: root
+#    driverClassName: com.mysql.cj.jdbc.Driver
+
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/lt?nullDatabaseMeansCurrent=true&useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
-    username: root
-    password: root
-    driverClassName: com.mysql.cj.jdbc.Driver
+    url: jdbc:dm://139.196.228.162:5236/MES_TEST?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=UTF-8
+    username: admin
+    password: baiTech@2025
+    driverClassName: dm.jdbc.driver.DmDriver
+mybatis-plus:
+#  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: com.example.workflow.service.entity
 
 camunda:
   bpm:
     database:
       skip-isolation-level-check: true
-      type: mysql
+      type: oracle
     auto-deployment-enabled: false
     admin-user:
       id: admin

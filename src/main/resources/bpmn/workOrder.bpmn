@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0rcud0p" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.31.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.22.0">
-  <bpmn:message id="Message_09deub0" />
   <bpmn:process id="process_work_order" name="工单流程" isExecutable="true" camunda:historyTimeToLive="P180D">
     <bpmn:startEvent id="work_order_start" name="新建工单">
       <bpmn:outgoing>Flow_1a8wpk3</bpmn:outgoing>
@@ -14,7 +13,7 @@
     <bpmn:sequenceFlow id="Flow_09xkoon" name="全外协工单" sourceRef="Gateway_order_type" targetRef="Activity_1guwwiu">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${order_type==2}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:serviceTask id="Activity_1guwwiu" name="外协工单处理" camunda:class="com.example.workflow.service.WorkOrderOuterService">
+    <bpmn:serviceTask id="Activity_1guwwiu" name="外协工单处理" camunda:class="com.example.workflow.service.BPMN.WorkOrderOuterService">
       <bpmn:incoming>Flow_09xkoon</bpmn:incoming>
       <bpmn:outgoing>Flow_0o6ek4h</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -35,7 +34,7 @@
     <bpmn:sequenceFlow id="Flow_1p6fh8y" sourceRef="Event_work_order_outer_accept" targetRef="Activity_0g7lcjz" />
     <bpmn:sequenceFlow id="Flow_1npy4ke" sourceRef="Activity_0g7lcjz" targetRef="Activity_1adynk8" />
     <bpmn:sequenceFlow id="Flow_1i0eqet" sourceRef="Activity_1adynk8" targetRef="Event_1fuljo5" />
-    <bpmn:serviceTask id="Activity_0g7lcjz" name="外协入库" camunda:class="com.example.workflow.service.WorkOrderStoreService">
+    <bpmn:serviceTask id="Activity_0g7lcjz" name="外协入库" camunda:class="com.example.workflow.service.BPMN.WorkOrderStoreService">
       <bpmn:incoming>Flow_1p6fh8y</bpmn:incoming>
       <bpmn:outgoing>Flow_1npy4ke</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -60,7 +59,7 @@
         </bpmn:multiInstanceLoopCharacteristics>
         <bpmn:startEvent id="Event_0cjsp1r">
           <bpmn:extensionElements>
-            <camunda:executionListener class="com.example.workflow.listener.CraftStartListener" event="start" />
+            <camunda:executionListener class="com.example.workflow.listener.craft.CraftStartListener" event="start" />
           </bpmn:extensionElements>
           <bpmn:outgoing>Flow_1osvxcp</bpmn:outgoing>
         </bpmn:startEvent>
@@ -143,13 +142,13 @@
       </bpmn:subProcess>
       <bpmn:intermediateCatchEvent id="Event_1hlp68x" name="原材料收货确认">
         <bpmn:extensionElements>
-          <camunda:executionListener class="com.example.workflow.listener.MaterialBuyConfirmListener" event="end" />
+          <camunda:executionListener class="com.example.workflow.listener.material.MaterialBuyConfirmListener" event="end" />
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_003u7ml</bpmn:incoming>
         <bpmn:outgoing>Flow_0o8f96w</bpmn:outgoing>
         <bpmn:messageEventDefinition id="MessageEventDefinition_00schi3" messageRef="Message_14kn5vo" />
       </bpmn:intermediateCatchEvent>
-      <bpmn:serviceTask id="Activity_01qwcgq" name="原料采购" camunda:class="com.example.workflow.service.MaterialBuyService">
+      <bpmn:serviceTask id="Activity_01qwcgq" name="原料采购" camunda:class="com.example.workflow.service.BPMN.MaterialBuyService">
         <bpmn:incoming>Flow_1livkd4</bpmn:incoming>
         <bpmn:incoming>Flow_15k22n9</bpmn:incoming>
         <bpmn:outgoing>Flow_003u7ml</bpmn:outgoing>
@@ -250,12 +249,8 @@
     </bpmn:textAnnotation>
     <bpmn:association id="Association_09a3dek" associationDirection="None" sourceRef="Activity_12hojli" targetRef="TextAnnotation_07ag7u4" />
   </bpmn:process>
-  <bpmn:message id="Message_18glnmp" name="work_order_outer_accept" />
-  <bpmn:message id="Message_0to9pb3" name="craft_design_finish" />
-  <bpmn:message id="Message_0kmhuij" />
+  <bpmn:message id="Message_18glnmp" name="message_out_accept" />
   <bpmn:message id="Message_14kn5vo" name="message_material_accept" />
-  <bpmn:message id="Message_2ikqdl5" name="new_craft_submit_message" />
-  <bpmn:message id="Message_03jkdh7" name="last_craft_finish_mes" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="process_work_order">
       <bpmndi:BPMNShape id="BPMNShape_17t4v6f" bpmnElement="work_order_start">

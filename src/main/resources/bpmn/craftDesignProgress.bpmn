@@ -3,14 +3,14 @@
   <bpmn:process id="craft_subprogress" name="工艺设计" isExecutable="true" camunda:historyTimeToLive="P180D">
     <bpmn:startEvent id="StartEvent_1">
       <bpmn:extensionElements>
-        <camunda:executionListener class="com.example.workflow.listener.CraftDesignProcessStartListener" event="start" />
+        <camunda:executionListener class="com.example.workflow.listener.craft.CraftDesignProcessStartListener" event="start" />
       </bpmn:extensionElements>
       <bpmn:outgoing>Flow_1kfsla3</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_0kyqd7n" messageRef="Message_3co0bhs" />
     </bpmn:startEvent>
     <bpmn:userTask id="Activity_01u7wnq" name="工艺设计" camunda:assignee="${craft_design_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.CraftDesignEndLisitener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.craft.CraftDesignEndLisitener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1ininon</bpmn:incoming>
       <bpmn:incoming>Flow_1q5b4eg</bpmn:incoming>
@@ -19,7 +19,7 @@
     </bpmn:userTask>
     <bpmn:userTask id="Activity_19b46cr" name="审核发布" camunda:assignee="${craft_check_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.CraftDesignApprovalEndListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.craft.CraftDesignApprovalEndListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0k7flwt</bpmn:incoming>
       <bpmn:incoming>Flow_0xdeosb</bpmn:incoming>
@@ -41,7 +41,7 @@
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="Activity_1662qqt" name="工艺设计分配" camunda:assignee="${craft_design_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.CraftDesignAssignEndListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.craft.CraftDesignAssignEndListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1kfsla3</bpmn:incoming>
       <bpmn:outgoing>Flow_1b30xtq</bpmn:outgoing>

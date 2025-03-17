@@ -1,5 +1,9 @@
 package com.example.workflow.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.example.workflow.service.entity.Test;
+import com.example.workflow.service.mapper.TestTableMapper;
+import jakarta.annotation.Resource;
 import org.camunda.bpm.engine.HistoryService;
 import org.camunda.bpm.engine.RepositoryService;
 import org.camunda.bpm.engine.RuntimeService;
@@ -33,6 +37,60 @@ public class FlowController {
     @Autowired
     private HistoryService historyService;
 
+    @Resource
+    private TestTableMapper testTableMapper;
+
+    @RequestMapping("/testt")
+    public String testa() {
+        List<Test> list = testTableMapper.selectList(new QueryWrapper<>());
+        return list.get(0).getName();
+    }
+
+
+    @RequestMapping("/deployTest")
+    public String deployTest(@RequestParam("file") Integer file) {
+        Deployment dm = null;
+
+        dm = repositoryService.createDeployment()
+                .name("test")                        //定义部署文件的名称
+                .addClasspathResource("bpmn/test.bpmn") //绑定需要部署的流程文件
+                .deploy();
+
+        return dm == null ? "illegal" : dm.getName() + "|" + dm.getId();
+    }
+
+    /**
+     * 启动流程
+     */
+    @RequestMapping("/startFlowTest")
+    public String startFlowTest() {
+        //定义map集合，存储相关流程的变量信息
+        Map<String, Object> map = new HashMap<>();
+        map.put("worker", "zs");
+        ProcessInstance processInstance = runtimeService.startProcessInstanceByKey("test", map);
+
+        //返回流程实例id
+        return processInstance.getId();
+    }
+
+    @GetMapping("/completeTaskTest")
+    public void completeTaskTest(@RequestParam("taskId") String taskId) {
+        //获取任务 可根据流程实例id或者taskid，对应表[ACT_RU_TASK]
+        //  ■任务执行完后将清除[ACT_RU_TASK]表中对应的task数据
+        Task task = taskService.createTaskQuery()
+//                .processInstanceId(processId)
+                .taskId(taskId)
+                .singleResult();
+
+        //判断任务是否存在
+        if (task != null) {
+            System.out.println("==================");
+            //完成任务   参数:taskID
+            taskService.complete(task.getId());
+        }
+    }
+
+
     /**
      * 部署流程
      *
@@ -41,7 +99,8 @@ public class FlowController {
     @RequestMapping("/deploy")
     public String deploy(@RequestParam("file") Integer file) {
         Deployment dm = null;
-        switch (file) {
+        int t = file.intValue();
+        switch (t) {
             case 1:
                 dm = repositoryService.createDeployment()
                         .name("运单流程")                        //定义部署文件的名称
@@ -118,7 +177,7 @@ public class FlowController {
         map.put("order_type", orderType);
         map.put("plan_user", "zhangsan");
         map.put("craft_design_user", "wangwu");
-        map.put("need_craft_design", 1);
+        map.put("need_craft_design", (Integer) 1);
         //启动流程
         //  启动流程可以根据id或者key，其中id是唯一的它由3部分组成(流程定义的key:版本号:自动生成的id)
         //    id例=>   Process_awb:3:d9afa57b-dfbb-11ef-818c-4e5f7046682e
@@ -159,13 +218,15 @@ public class FlowController {
      * @return
      */
     @RequestMapping("/queryTaskByHandle")
-    public void queryTaskByHandle() {
+    public String queryTaskByHandle(@RequestParam("user") String user) {
         List<Task> list = taskService.createTaskQuery()
-                .taskAssignee("lisi")
+                .taskAssignee(user)
                 .list();
+        StringBuilder sb = new StringBuilder();
         for (Task task : list) {
-            System.out.println("#############:" + task.getId());
+            sb.append("id:").append(task.getId()).append(" ").append(task.getExecutionId()).append(" ").append(task.getProcessInstanceId()).append("\n");
         }
+        return sb.toString();
     }
 
     /**
@@ -173,13 +234,15 @@ public class FlowController {
      * [ACT_HI_TASKINST]
      */
     @RequestMapping("/queryTaskByHistory")
-    public void queryTaskByHistory() {
+    public String queryTaskByHistory(@RequestParam("user") String user) {
         List<HistoricTaskInstance> list = historyService.createHistoricTaskInstanceQuery()
-                .taskAssignee("zhangsan")
+                .taskAssignee(user)
                 .finished()
                 .list();
-        for (HistoricTaskInstance hti : list) {
-            System.out.println("#############:" + hti.getProcessDefinitionKey() + "|" + hti.getName() + "|" + hti.getStartTime() + "|" + hti.getEndTime());
+        StringBuilder sb = new StringBuilder();
+        for (HistoricTaskInstance task : list) {
+            sb.append("id:").append(task.getId()).append(" ").append(task.getExecutionId()).append(" ").append(task.getProcessInstanceId()).append("\n");
         }
+        return sb.toString();
     }
 }

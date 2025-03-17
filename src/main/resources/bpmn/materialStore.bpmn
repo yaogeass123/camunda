@@ -3,7 +3,7 @@
   <bpmn:process id="material_store_process" name="原材料采购入库流程" isExecutable="true" camunda:historyTimeToLive="P180D">
     <bpmn:startEvent id="StartEvent_1">
       <bpmn:extensionElements>
-        <camunda:executionListener class="com.example.workflow.listener.MaterialStoreStartListener" event="start" />
+        <camunda:executionListener class="com.example.workflow.listener.material.MaterialStoreStartListener" event="start" />
       </bpmn:extensionElements>
       <bpmn:outgoing>Flow_0uq42hm</bpmn:outgoing>
     </bpmn:startEvent>
@@ -15,12 +15,12 @@
     <bpmn:endEvent id="Event_1am0q02" name="入库成功">
       <bpmn:incoming>Flow_0g0cyfy</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:serviceTask id="Activity_0eui6jx" name="入库" camunda:class="com.example.workflow.service.MaterialStoreService">
+    <bpmn:serviceTask id="Activity_0eui6jx" name="入库" camunda:class="com.example.workflow.service.BPMN.MaterialStoreService">
       <bpmn:incoming>Flow_1xk64xx</bpmn:incoming>
       <bpmn:incoming>Flow_10mo39h</bpmn:incoming>
       <bpmn:outgoing>Flow_1dxhyiy</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:serviceTask id="Activity_0gir8cy" name="质检" camunda:class="com.example.workflow.service.MaterialCheckService">
+    <bpmn:serviceTask id="Activity_0gir8cy" name="质检" camunda:class="com.example.workflow.service.BPMN.MaterialCheckService">
       <bpmn:incoming>Flow_0k2q6h0</bpmn:incoming>
       <bpmn:outgoing>Flow_1x6925y</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -61,7 +61,7 @@
       </bpmn:extensionElements>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0uq42hm" sourceRef="StartEvent_1" targetRef="Gateway_0ve4kzb" />
-    <bpmn:serviceTask id="Activity_0uwu4u3" name="退货" camunda:class="com.example.workflow.service.MaterialReturnService">
+    <bpmn:serviceTask id="Activity_0uwu4u3" name="退货" camunda:class="com.example.workflow.service.BPMN.MaterialReturnService">
       <bpmn:incoming>Flow_1h52ak1</bpmn:incoming>
       <bpmn:outgoing>Flow_11mc03z</bpmn:outgoing>
     </bpmn:serviceTask>

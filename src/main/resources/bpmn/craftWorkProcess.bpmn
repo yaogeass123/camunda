@@ -9,7 +9,7 @@
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_1yblcs7" sourceRef="StartEvent_1" targetRef="Activity_0sqg6ev" />
     <bpmn:sequenceFlow id="Flow_1uurqu6" sourceRef="Activity_0sqg6ev" targetRef="Event_0fcwbql" />
-    <bpmn:serviceTask id="Activity_0sqg6ev" camunda:class="com.example.workflow.service.CraftWorkService">
+    <bpmn:serviceTask id="Activity_0sqg6ev" camunda:class="com.example.workflow.service.BPMN.CraftWorkService">
       <bpmn:incoming>Flow_1yblcs7</bpmn:incoming>
       <bpmn:outgoing>Flow_1uurqu6</bpmn:outgoing>
     </bpmn:serviceTask>

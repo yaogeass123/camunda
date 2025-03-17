@@ -3,21 +3,21 @@
   <bpmn:process id="check_process" name="质检任务流程" isExecutable="true" camunda:historyTimeToLive="P180D">
     <bpmn:userTask id="Activity_00ja7be" name="原料入库检验" camunda:assignee="${check_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.CheckResultListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.check.CheckResultListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0fo0o84</bpmn:incoming>
       <bpmn:outgoing>Flow_0yntufm</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Activity_0o4aahp" name="工序自检" camunda:assignee="${check_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.CheckResultListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.check.CheckResultListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0pb8kao</bpmn:incoming>
       <bpmn:outgoing>Flow_1skhx5y</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Activity_1unyd49" name="工序专检" camunda:assignee="${check_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.CheckResultListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.check.CheckResultListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_19rc8cq</bpmn:incoming>
       <bpmn:outgoing>Flow_146fsr8</bpmn:outgoing>
@@ -42,26 +42,26 @@
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="Activity_0l3bite" name="成品入库检" camunda:assignee="${check_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.CheckResultListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.check.CheckResultListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1ctieml</bpmn:incoming>
       <bpmn:outgoing>Flow_08m1n03</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Activity_1k8hqda" name="包装检" camunda:assignee="${check_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.CheckResultListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.check.CheckResultListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1bbb99r</bpmn:incoming>
       <bpmn:outgoing>Flow_1hatl6o</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Activity_1a9bpq4" name="出厂检" camunda:assignee="${check_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.CheckResultListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.check.CheckResultListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0flb9ex</bpmn:incoming>
       <bpmn:outgoing>Flow_0hvtf78</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:serviceTask id="Activity_029t1pk" name="生成质量报告" camunda:class="com.example.workflow.service.GenerateService">
+    <bpmn:serviceTask id="Activity_029t1pk" name="生成质量报告" camunda:class="com.example.workflow.service.BPMN.GenerateService">
       <bpmn:property id="Property_0mewhbv" name="__targetRef_placeholder" />
       <bpmn:dataInputAssociation id="DataInputAssociation_1kglwbm">
         <bpmn:sourceRef>DataStoreReference_0dq4c6l</bpmn:sourceRef>
@@ -180,13 +180,13 @@
     <bpmn:sequenceFlow id="Flow_106a6ak" sourceRef="Gateway_0256lmg" targetRef="Event_0h60cc5">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${deal_type==4}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:serviceTask id="Activity_0zc4yku" name="质检分配" camunda:class="com.example.workflow.service.CheckAssignService">
+    <bpmn:serviceTask id="Activity_0zc4yku" name="质检分配" camunda:class="com.example.workflow.service.BPMN.CheckAssignService">
       <bpmn:incoming>Flow_1t1m3ak</bpmn:incoming>
       <bpmn:outgoing>Flow_13oyy18</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:startEvent id="Event_0kqdtfr">
       <bpmn:extensionElements>
-        <camunda:executionListener class="com.example.workflow.listener.CheckProcessStartListener" event="start" />
+        <camunda:executionListener class="com.example.workflow.listener.check.CheckProcessStartListener" event="start" />
       </bpmn:extensionElements>
       <bpmn:outgoing>Flow_1t1m3ak</bpmn:outgoing>
     </bpmn:startEvent>
@@ -276,7 +276,7 @@
         <dc:Bounds x="280" y="270" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0cdziwi_di" bpmnElement="Event_0kqdtfr">
-        <dc:Bounds x="172" y="292" width="36" height="36" />
+        <dc:Bounds x="112" y="292" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="TextAnnotation_1fla9uh_di" bpmnElement="TextAnnotation_1fla9uh">
         <dc:Bounds x="912" y="82" width="100" height="26" />
@@ -321,7 +321,7 @@
         <di:waypoint x="820" y="285" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1t1m3ak_di" bpmnElement="Flow_1t1m3ak">
-        <di:waypoint x="208" y="310" />
+        <di:waypoint x="148" y="310" />
         <di:waypoint x="280" y="310" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_13oyy18_di" bpmnElement="Flow_13oyy18">

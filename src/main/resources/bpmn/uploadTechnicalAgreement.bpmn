@@ -4,7 +4,7 @@
     <bpmn:extensionElements />
     <bpmn:userTask id="Activity_0a6bnt2" name="任务分派" camunda:assignee="${delegate_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.TechnicalAgreementAssignEndListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.technical.TechnicalAgreementAssignEndListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_037p1tv</bpmn:incoming>
       <bpmn:outgoing>Flow_1lkvq6c</bpmn:outgoing>
@@ -16,7 +16,7 @@
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="Activity_02d9ujp" name="审核发布" camunda:assignee="${delegate_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.TechnicalAgreementApprovalListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.technical.TechnicalAgreementApprovalListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_14qocrv</bpmn:incoming>
       <bpmn:incoming>Flow_0pqsatl</bpmn:incoming>
@@ -24,7 +24,7 @@
     </bpmn:userTask>
     <bpmn:userTask id="Activity_0zgynns" name="撰写技术协议" camunda:assignee="${delegate_user}">
       <bpmn:extensionElements>
-        <camunda:taskListener class="com.example.workflow.listener.UploadTechnicalAgreementListener" event="complete" />
+        <camunda:taskListener class="com.example.workflow.listener.technical.UploadTechnicalAgreementListener" event="complete" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1uae11j</bpmn:incoming>
       <bpmn:incoming>Flow_1strziw</bpmn:incoming>
@@ -49,7 +49,7 @@
     </bpmn:sequenceFlow>
     <bpmn:startEvent id="Event_1pal9g2">
       <bpmn:extensionElements>
-        <camunda:executionListener class="com.example.workflow.listener.TechnicalAgreementProcessStartListener" event="start" />
+        <camunda:executionListener class="com.example.workflow.listener.technical.TechnicalAgreementProcessStartListener" event="start" />
       </bpmn:extensionElements>
       <bpmn:outgoing>Flow_037p1tv</bpmn:outgoing>
     </bpmn:startEvent>
