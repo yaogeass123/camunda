@@ -3,6 +3,7 @@ package com.example.workflow.controller;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.workflow.service.entity.Test;
 import com.example.workflow.service.mapper.TestTableMapper;
+
 import jakarta.annotation.Resource;
 import org.camunda.bpm.engine.HistoryService;
 import org.camunda.bpm.engine.RepositoryService;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
 
 import java.util.HashMap;
 import java.util.List;
@@ -67,19 +69,21 @@ public class FlowController {
         //定义map集合，存储相关流程的变量信息
         Map<String, Object> map = new HashMap<>();
         map.put("worker", "zs");
-        ProcessInstance processInstance = runtimeService.startProcessInstanceByKey("test", map);
+
+        ProcessInstance processInstance = runtimeService.startProcessInstanceByKey("test","TEST0001", map);
 
         //返回流程实例id
         return processInstance.getId();
     }
 
     @GetMapping("/completeTaskTest")
-    public void completeTaskTest(@RequestParam("taskId") String taskId) {
+    public void completeTaskTest(@RequestParam("taskId") String taskId, @RequestParam("key") String key) {
         //获取任务 可根据流程实例id或者taskid，对应表[ACT_RU_TASK]
         //  ■任务执行完后将清除[ACT_RU_TASK]表中对应的task数据
         Task task = taskService.createTaskQuery()
+                .processInstanceBusinessKey(key)
 //                .processInstanceId(processId)
-                .taskId(taskId)
+//                .taskId(taskId)
                 .singleResult();
 
         //判断任务是否存在

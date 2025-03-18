@@ -1,19 +1,26 @@
 server:
-  port: 9999
-
-#spring:
-#  datasource:
-#    url: jdbc:mysql://localhost:3306/lt?nullDatabaseMeansCurrent=true&useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
-#    username: root
-#    password: root
-#    driverClassName: com.mysql.cj.jdbc.Driver
+  port: 9990
 
 spring:
   datasource:
-    url: jdbc:dm://139.196.228.162:5236/MES_TEST?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=UTF-8
-    username: admin
-    password: baiTech@2025
-    driverClassName: dm.jdbc.driver.DmDriver
+    url: jdbc:mysql://localhost:3306/lt?nullDatabaseMeansCurrent=true&useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: root
+    driverClassName: com.mysql.cj.jdbc.Driver
+#spring:
+#  datasource:
+#    url: jdbc:dm://139.196.228.162:5236/MES_DEV?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=UTF-8&dbAliveCheckTimeout=60000
+#    username: admin
+#    password: baiTech@2025
+#    driver-class-name: dm.jdbc.driver.DmDriver
+    hikari:
+      max-lifetime: 300000
+      connection-timeout: 30000
+      idle-timeout: 300000      # 5分钟
+      validation-timeout: 3000 # 3秒
+      connection-test-query: SELECT 1
+
+
 mybatis-plus:
 #  mapper-locations: classpath:/mapper/**/*.xml
   type-aliases-package: com.example.workflow.service.entity
@@ -22,7 +29,7 @@ camunda:
   bpm:
     database:
       skip-isolation-level-check: true
-      type: oracle
+      type: mysql
     auto-deployment-enabled: false
     admin-user:
       id: admin

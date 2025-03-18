@@ -9,5 +9,5 @@ public class Test {
 
     private String name;
 
-    private String test;
+    private String value;
 }
